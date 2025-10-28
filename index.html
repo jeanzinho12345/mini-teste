@@ -4,14 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> meu contador</title>
+    <style>
+     *{
+        margin: 0;
+        box-sizing: border-box;
+      }
+      
+      body{
+       border: 10px solid black; 
+       min-height: 100vh;
+       background: red;
+        color: antiquewhite;
+       display: grid;
+       place-items: center;
+      }
+
+      section{
+        background: rgba(200, 100, 300, 100);
+        padding: 20px;
+        border-radius: 5px;
+        text-align: center;
+      }
+
+      p{
+        font-size: 100px;
+      }
+    </style>
 </head>
 <body>
 <section>
     <h1>contador</h1>  
     <p>0</p>
-    <button>menos</button>
-    <button>mais</button>
+    <button onclick= "menos()">menos</button>
+    <button onclick="mais()">mais</button>
   </section>
+<script>
+  ///estado da minha aplicação
+  let numero = 0;
+  //altereradores de estados da aplicação
+  function mais() {
+   numero = numero + 3;
+    render();
+  }
+  function menos() {
+   numero = numero - 1;
+render();
+  }
+  //jogar o estado da aplicação na tela
+
+  function render() {
+    const p = document.querySelector('p');
+    p.innerText = numero;
+  }
+</script>
   
 </body>
 </html>
